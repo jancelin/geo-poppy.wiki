@@ -2,8 +2,7 @@ geo-poppy wiki!
 
 _________________________________________
 
-![geo-poppy-wiki](https://cloud.githubusercontent.com/assets/6421175/7859239/41d9eaa6-053f-11e5-93d1-2056c6cff733.png)
-__________________________________________
+![geo-poppy-wiki](https://cloud.githubusercontent.com/assets/6421175/7859242/487a7f4c-053f-11e5-865b-83402f0bab32.png)
 
 [1. Docker](https://github.com/jancelin/geo-poppy/wiki/1.-Docker)
 
