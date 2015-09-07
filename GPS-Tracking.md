@@ -65,7 +65,7 @@ créer un fichier de style pour la conversion vers csv
 
 Et Rajouter 
 
-```#```
+```
 #gpsbabel XCSV style file
 #Format: Tab delimited useful for OpenOffice, Ploticus etc.
 DESCRIPTION		Tab delimited fields useful for OpenOffice, Ploticus etc.
@@ -82,7 +82,7 @@ IFIELD	ALT_METERS, "", "%f"
 IFIELD	PATH_DISTANCE_KM, "", "%f"
 IFIELD	PATH_SPEED, "", "%f"
 IFIELD  GMT_TIME,"","%Y-%m-%d %I:%M:%S %p"
-
+```
 
 
 Lance la conversion nmea vers csv personalisé
