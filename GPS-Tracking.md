@@ -32,28 +32,35 @@ Presse CTRL and O together to save
 
 Presse CTRL and X together to exit the file
 
-Redémarrer les services et tester
+Redémarrer les services et tester si ça marche
 
-/etc/init.d/gpsd restart
+```/etc/init.d/gpsd restart```
 
-gpsd /dev/ttyUSB0 -F /var/run/gpsd.sock
+```gpsd /dev/ttyUSB0 -F /var/run/gpsd.sock```
 
-cgps -s
+```cgps -s```
 
-**2. Installation GPSBABEL
+Cette dernière commande ouvre le visualiseur.
+
+**2. Installation GPSBABEL**
 
 > GPSBabel est un logiciel permettant de:
+
 >Récupérer/envoyer les points de passages (waypoints), les traces (tracks) et routes vers un appareil GPS.
+
 >Les convertir entre les différents formats GPS et logiciels de cartographie.
 
+Le paramétrage ci-dessous de GPSBabel correspond à mon besoin, c'est à dire, récupérer un point GPS toute les minutes sauf si il est à moins de 5 mètres du dernier point.
 
-sudo apt-get install gpsbabel
 
-#récupère les 10 prmière ligne nmea du gps
-gpspipe -d -r -n10 -o /home/pi/test3.nmea
+```sudo apt-get install gpsbabel```
 
-#créer un ficheir de style pour la conversion vers csv
------------
+Récupèrer les 10 premières ligne nmea du gps (suffisant si l'on veux récupérer un seul point)
+
+```gpspipe -d -r -n10 -o /home/pi/test3.nmea```
+
+créer un fichier de style pour la conversion vers csv
+
 # gpsbabel XCSV style file
 #
 # Format: Tab delimited useful for OpenOffice, Ploticus etc.
@@ -74,7 +81,6 @@ BADCHARS		;
 # HEADER STUFF:
 #
 PROLOGUE	lati;longi;alt;dist;speed;timing
-
 #
 # INDIVIDUAL DATA FIELDS:
 #
