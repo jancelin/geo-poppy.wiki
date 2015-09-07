@@ -65,23 +65,22 @@ créer un fichier de style pour la conversion vers csv
 
 Et Rajouter 
 ```#```
-```#gpsbabel XCSV style file```
-```#Format: Tab delimited useful for OpenOffice, Ploticus etc.```
-```DESCRIPTION		Tab delimited fields useful for OpenOffice, Ploticus etc.```
-```# FILE LAYOUT DEFINITIONS:```
-```FIELD_DELIMITER		;```
-```RECORD_DELIMITER	NEWLINE```
-```BADCHARS		;```
-```# HEADER STUFF:```
-```PROLOGUE	lati;longi;alt;dist;speed;timing```
-```# INDIVIDUAL DATA FIELDS:```
-```IFIELD	LAT_DECIMAL, "", "%f"```
-```IFIELD	LON_DECIMAL, "", "%f"```
-```IFIELD	ALT_METERS, "", "%f"```
-```IFIELD	PATH_DISTANCE_KM, "", "%f"```
-```IFIELD	PATH_SPEED, "", "%f"```
-```IFIELD  GMT_TIME,"","%Y-%m-%d %I:%M:%S %p"```
-```#```
+#gpsbabel XCSV style file
+#Format: Tab delimited useful for OpenOffice, Ploticus etc.
+DESCRIPTION		Tab delimited fields useful for OpenOffice, Ploticus etc.
+# FILE LAYOUT DEFINITIONS:
+FIELD_DELIMITER		;
+RECORD_DELIMITER	NEWLINE
+BADCHARS		;
+# HEADER STUFF:
+PROLOGUE	lati;longi;alt;dist;speed;timing
+# INDIVIDUAL DATA FIELDS:
+IFIELD	LAT_DECIMAL, "", "%f"
+IFIELD	LON_DECIMAL, "", "%f"
+IFIELD	ALT_METERS, "", "%f"
+IFIELD	PATH_DISTANCE_KM, "", "%f"
+IFIELD	PATH_SPEED, "", "%f"
+IFIELD  GMT_TIME,"","%Y-%m-%d %I:%M:%S %p"
 
 #lance la conversion nmea vers csv personalisé
  gpsbabel -i nmea -f /home/pi/test3.nmea -x position,distance=5m -o xcsv,style="/home/pi/style.style"  -F /home/postgres/main/test3.csv
