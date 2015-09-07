@@ -61,9 +61,9 @@ Récupèrer les 10 premières ligne nmea du gps (suffisant si l'on veux récupé
 
 créer un fichier de style pour la conversion vers csv
 
-# gpsbabel XCSV style file
+#gpsbabel XCSV style file
 #
-# Format: Tab delimited useful for OpenOffice, Ploticus etc.
+#Format: Tab delimited useful for OpenOffice, Ploticus etc.
 # Author: Tobias Minich
 #   Date: 07/18/2005
 #
