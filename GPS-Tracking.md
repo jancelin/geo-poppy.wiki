@@ -2,11 +2,11 @@ Le Module GPS tracking permet de rendre le Raspberry pi autonome en prise de mes
 
 L'antenne GPS retenue est une BU-353-S4:
 
-```Le BU-353-S4 est un récepteur GPS USB hautement sensible, avec un jeu de puces très peu gourmand en énergie, dans un format ultra-compact.  Le BU-353-S4 est alimenté par un jeu de puce SiRF Star IV offrant d'excellentes performances même sous de denses feuillages. Grâce à la technologie SiRF CGEE (Client Generated Extended Ephemeris), il est capable de prévoire la positions des satellites jusqu'à trois jours d'avance afin de réduire le temps de démarrage à froid de moins de 15 secondes sans nécéssiter d'assistance réseau.```
+>Le BU-353-S4 est un récepteur GPS USB hautement sensible, avec un jeu de puces très peu gourmand en énergie, dans un format ultra-compact.  Le BU-353-S4 est alimenté par un jeu de puce SiRF Star IV offrant d'excellentes performances même sous de denses feuillages. Grâce à la technologie SiRF CGEE (Client Generated Extended Ephemeris), il est capable de prévoire la positions des satellites jusqu'à trois jours d'avance afin de réduire le temps de démarrage à froid de moins de 15 secondes sans nécéssiter d'assistance réseau.
 
-```Le mode MicroPower du BU-353-S4 permet au récepteur de toujours se trouver en conditions de démarrage à chaud tout en consommant très peu d'énérgie.```
+>Le mode MicroPower du BU-353-S4 permet au récepteur de toujours se trouver en conditions de démarrage à chaud tout en consommant très peu d'énérgie.
 
-1. Installation de GPSD
+** 1. Installation de GPSD**
 
 ```gpsd est un démon de service qui surveille un ou plusieurs GPS ou récepteurs AIS connecté à un ordinateur hôte via les ports série ou USB, ce qui rend toutes les données sur l'emplacement / course / vitesse des capteurs disponibles pour être interrogé sur le port TCP 2947 de l'ordinateur hôte .```
 
