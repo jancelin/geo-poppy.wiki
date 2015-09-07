@@ -61,35 +61,29 @@ Récupèrer les 10 premières ligne nmea du gps (suffisant si l'on veux récupé
 
 créer un fichier de style pour la conversion vers csv
 
+```nano /home/pi/style.style```
+
+Et Rajouter 
+
 #gpsbabel XCSV style file
 #
 #Format: Tab delimited useful for OpenOffice, Ploticus etc.
-# Author: Tobias Minich
-#   Date: 07/18/2005
-#
-#
-
 DESCRIPTION		Tab delimited fields useful for OpenOffice, Ploticus etc.
-
-# FILE LAYOUT DEFINITIIONS:
-#
+# FILE LAYOUT DEFINITIONS:
 FIELD_DELIMITER		;
 RECORD_DELIMITER	NEWLINE
 BADCHARS		;
-
-#
 # HEADER STUFF:
-#
 PROLOGUE	lati;longi;alt;dist;speed;timing
-#
 # INDIVIDUAL DATA FIELDS:
-#
 IFIELD	LAT_DECIMAL, "", "%f"
 IFIELD	LON_DECIMAL, "", "%f"
 IFIELD	ALT_METERS, "", "%f"
 IFIELD	PATH_DISTANCE_KM, "", "%f"
 IFIELD	PATH_SPEED, "", "%f"
 IFIELD  GMT_TIME,"","%Y-%m-%d %I:%M:%S %p"
+
+
 -----------------------------------
 
 #lance la conversion nmea vers csv personalisé
