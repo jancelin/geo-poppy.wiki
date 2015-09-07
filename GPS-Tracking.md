@@ -66,8 +66,8 @@ créer un fichier de style pour la conversion vers csv
 Et Rajouter 
 
 ```#gpsbabel XCSV style file```
-```#```
-```#Format: Tab delimited useful for OpenOffice, Ploticus etc.```
+#
+#Format: Tab delimited useful for OpenOffice, Ploticus etc.```
 ```DESCRIPTION		Tab delimited fields useful for OpenOffice, Ploticus etc.```
 ```# FILE LAYOUT DEFINITIONS:```
 ```FIELD_DELIMITER		;```
