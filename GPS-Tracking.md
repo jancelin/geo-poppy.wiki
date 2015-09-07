@@ -89,8 +89,9 @@ Lance la conversion nmea vers csv personalisé
 
  ```gpsbabel -i nmea -f /home/pi/test3.nmea -x position,distance=5m -o xcsv,style="/home/pi/style.style"  -F /home/postgres/main/test3.csv```
 
-#créer une table postgresql:
-------------------------------------------
+**3. Créer une table postgresql:
+
+```
 CREATE TABLE tracking
 (
   id serial NOT NULL,
@@ -108,165 +109,36 @@ WITH (
 );
 ALTER TABLE tracking
   OWNER TO docker;
-----------------------------------
+```
 
+Créer fichier /home/postgres/main/copy.sh pour automatiser de transfert vers postgresql
 
-#créer fichier /home/postgres/main/copy.sh pour automatiser de transfert vers postgresql
-
-------------------
+```
 #!/bin/sh
-
 dbname="track"
 psql $dbname  << EOF
 COPY tracking (lati,longi,alt,dist,speed,timing) FROM '/var/lib/postgresql/9.4/main/test3.csv' WITH DELIMITER ';' CSV ;
 EOF
------------------
+```
 
-docker exec postgis_slony sh /var/lib/postgresql/9.4/main/copy.sh
-___________
-# script crontab 
-# créer un fichier /home/pi/cron_track.sh
+> La commande ci dessous, permettra d'exécuter la copy directement dans le container postgis.
+> docker exec postgis_slony sh /var/lib/postgresql/9.4/main/copy.sh
 
---------------
+**4. Créer script crontab**
+
+Créer un fichier /home/pi/cron_track.sh
+
+```
 #!/bin/sh
-
-
 gpspipe -d -r -n10 -o /home/pi/test3.nmea
 sleep 1s
 gpsbabel -i nmea -f /home/pi/test3.nmea -x position,distance=5m -o xcsv,style="/home/pi/style.style"  -F /home/postgres/main/test3.csv
 sleep 1s
 docker exec postgis_slony sh /var/lib/postgresql/9.4/main/copy.sh
+```
+Et le rendre exécutable
 
---------------
+```chmod +x /home/pi/cron_track.sh```
 
-chmod +x /home/pi/cron_track.sh
-
-____________________
-
-####sous qgis
-
-#requête de transformation lat long vers geom 2154
-
-CREATE OR REPLACE VIEW tracking_view AS 
- SELECT tracking.id AS gid,
-    st_transform(st_setsrid(st_makepoint(tracking.longi::double precision, tracking.lati::double precision), 4326), 2154)::geometry(Point,2154) AS the_geom,
-    tracking.alt AS altimetrie,
-    tracking.dist AS distance,
-    tracking.speed,
-    tracking.timing
-   FROM tracking;
-
-ALTER TABLE tracking_view
-  OWNER TO postgres;
-
-#trasfmormation hélice circulaire
-
-( "R" *( cos(  "x" )))
-
-( "R" *( sin(  "y" )))
-
-#pour trouver R
-SELECT 
-ST_XMax(r) AS xmax,
-ST_XMin(r) AS xmin,
-ST_YMax(r) AS ymax,
-ST_YMin(r) AS ymin,
-ST_XMax(r)-ST_XMin(r) as difx,
-ST_YMax(r)-ST_YMin(r) as dify
-FROM 
- (SELECT ST_Collect(the_geom) AS r FROM tracking_view) AS foo;
-
-
-
-#view
-
-SELECT 
-row_number() OVER () AS auto_id,
-
-st_makepoint(
-(select max(ST_XMAX(the_geom))- min(ST_XMIN(the_geom)) from tracking_view)*(cos(ST_Xmax(the_geom))),
-(select max(ST_XMAX(the_geom))- min(ST_XMIN(the_geom)) from tracking_view)*(sin(ST_Ymax(the_geom)))
-)
-FROM tracking_view
-
-__________________________
-
-SELECT 
-row_number() OVER () AS auto_id,
-st_makepoint(
-(select min(ST_XMIN(the_geom)) from tracking_view)+(((select max(ST_XMAX(the_geom))- min(ST_XMIN(the_geom)) from tracking_view)/2)*(cos(ST_Xmax(the_geom)))),
-(select min(ST_yMIN(the_geom)) from tracking_view)+(((select max(ST_XMAX(the_geom))- min(ST_XMIN(the_geom)) from tracking_view)/2)*(sin(ST_Xmax(the_geom))))
-)
-FROM tracking_view
-
-
-
-
-
-
-
-
-
-
-
-
-#############################################################################
-#############################################################################
-
-#gpspipe -r  | grep '^\$G' | tee test3.nmea
-
-#gpsbabel -i nmea -f test3.nmea -o kml -F test3.kml
-
----------------------
-
-gpspipe -d -r -o /home/pi/test3.nmea
-
-
-gpsbabel -i gpx -f /home/pi/test3.gpx \
--x position,distance=5m \
--o csv -F /home/postgres/main/test3.csv
-
-#gpsbabel -i nmea -f /home/pi/test3.nmea -o csv -F /home/pi/test3.csv
-
-gpsbabel -i nmea -f /dev/ttyUSB0  -o gpx -F /home/pi/test3.gpx
-
-
-
---------------
-gpsbabel -i nmea -f /home/pi/test3.nmea  -o gpx -F /home/pi/test3.gpx
-
-gpsbabel -i gpx -f /home/pi/test3.gpx \
--x position,distance=5m \
--o csv -F /home/postgres/main/test3.csv
-
-
-COPY test (x,y,z) FROM '/var/lib/postgresql/9.4/main/test3.csv' WITH DELIMITER ',' CSV ;
-
-
-####################
-
-sudo gpxlogger -d -f /home/pi/_trip_logs/trip_log_`date +"%Y%m%d_%H%M%S"`.txt -m 50
-
-####################
-
-COPY test (x,y,z) FROM '/var/lib/postgresql/9.4/main/test3.csv' WITH DELIMITER ',' CSV ;
-
-PGPASSWORD=docker /usr/lib/postgresql/9.4/bin/psql track -p5432 -c docker << EOF COPY test (x,y,z) FROM '/var/lib/postgresql/9.4/main/test3.csv' WITH DELIMITER ',' CSV ;
-------------------
-#!/bin/sh
-
-dbname="track"
-psql $dbname  << EOF
-COPY test (x,y,z) FROM '/var/lib/postgresql/9.4/main/test3.csv' WITH DELIMITER ',' CSV ;
-EOF
------------------
-sh /var/lib/postgresql/9.4/main/copy.sh
-----------------
-docker exec postgis_slony sh /var/lib/postgresql/9.4/main/copy.sh
-
-
-#############
-
-xcsv,style="/home/pi/style.style" 
 
 
