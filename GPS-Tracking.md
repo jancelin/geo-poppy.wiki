@@ -152,4 +152,13 @@ lister les crontab pour voir si la modif est ok
 
 ```sudo crontab -l```
 
+**5. C'est parti...**
+
+Maintenant dès que vous démarrez le raspberry pi avec l'antenne (ou que vous branchez l'antenne en cours d'utilistion du RPI) un point gps sera enregistré toute les minutes.
+
+Voici un exemple de tracking avec un cycliste:
+
+
+
+
 
