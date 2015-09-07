@@ -122,7 +122,7 @@ EOF
 ```
 
 > La commande ci dessous, permettra d'exécuter la copy directement dans le container postgis.
-> docker exec postgis_slony sh /var/lib/postgresql/9.4/main/copy.sh
+> ```docker exec postgis_slony sh /var/lib/postgresql/9.4/main/copy.sh```
 
 **4. Créer script crontab**
 
