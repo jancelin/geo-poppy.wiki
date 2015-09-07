@@ -65,9 +65,9 @@ créer un fichier de style pour la conversion vers csv
 
 Et Rajouter 
 
-```#gpsbabel XCSV style file
-#
-#Format: Tab delimited useful for OpenOffice, Ploticus etc.```
+```#gpsbabel XCSV style file```
+```#```
+```#Format: Tab delimited useful for OpenOffice, Ploticus etc.```
 ```DESCRIPTION		Tab delimited fields useful for OpenOffice, Ploticus etc.```
 ```# FILE LAYOUT DEFINITIONS:```
 ```FIELD_DELIMITER		;```
@@ -83,8 +83,6 @@ Et Rajouter
 ```IFIELD	PATH_SPEED, "", "%f"```
 ```IFIELD  GMT_TIME,"","%Y-%m-%d %I:%M:%S %p"```
 
-
------------------------------------
 
 #lance la conversion nmea vers csv personalisé
  gpsbabel -i nmea -f /home/pi/test3.nmea -x position,distance=5m -o xcsv,style="/home/pi/style.style"  -F /home/postgres/main/test3.csv
