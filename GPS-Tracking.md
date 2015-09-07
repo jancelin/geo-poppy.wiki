@@ -81,7 +81,7 @@ IFIELD	ALT_METERS, "", "%f"
 IFIELD	PATH_DISTANCE_KM, "", "%f"
 IFIELD	PATH_SPEED, "", "%f"
 IFIELD  GMT_TIME,"","%Y-%m-%d %I:%M:%S %p"
-```##```
+##
 
 #lance la conversion nmea vers csv personalisé
  gpsbabel -i nmea -f /home/pi/test3.nmea -x position,distance=5m -o xcsv,style="/home/pi/style.style"  -F /home/postgres/main/test3.csv
