@@ -1,4 +1,4 @@
-Le Module GPS tracking permet de rendre le Raspberry pi autonome en prise de mesure géographique (point).
+Le Module GPS tracking permet de rendre le Raspberry pi autonome en prise de mesure géographique (point) toute les minutes.
 
 L'antenne GPS retenue est une BU-353-S4:
 
@@ -6,13 +6,15 @@ L'antenne GPS retenue est une BU-353-S4:
 
 ```Le mode MicroPower du BU-353-S4 permet au récepteur de toujours se trouver en conditions de démarrage à chaud tout en consommant très peu d'énérgie.```
 
+1. Installation de GPSD
 
-
+```gpsd est un démon de service qui surveille un ou plusieurs GPS ou récepteurs AIS connecté à un ordinateur hôte via les ports série ou USB, ce qui rend toutes les données sur l'emplacement / course / vitesse des capteurs disponibles pour être interrogé sur le port TCP 2947 de l'ordinateur hôte .```
 
 sudo apt-get update
+
 sudo apt-get install gpsd gpsd-clients python-gps
 
-apt-get install gpsd gpsd-clients python-gps
+
 
 nano /lib/udev/gpsd.hotplug
 
