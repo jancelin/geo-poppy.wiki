@@ -6,32 +6,46 @@ L'antenne GPS retenue est une BU-353-S4:
 
 >Le mode MicroPower du BU-353-S4 permet au récepteur de toujours se trouver en conditions de démarrage à chaud tout en consommant très peu d'énérgie.
 
-** 1. Installation de GPSD**
+**1. Installation de GPSD**
 
-```gpsd est un démon de service qui surveille un ou plusieurs GPS ou récepteurs AIS connecté à un ordinateur hôte via les ports série ou USB, ce qui rend toutes les données sur l'emplacement / course / vitesse des capteurs disponibles pour être interrogé sur le port TCP 2947 de l'ordinateur hôte .```
+>gpsd est un démon de service qui surveille un ou plusieurs GPS ou récepteurs AIS connecté à un ordinateur hôte via les ports série ou USB, ce qui rend toutes les données sur l'emplacement / course / vitesse des capteurs disponibles pour être interrogé sur le port TCP 2947 de l'ordinateur hôte .
 
-sudo apt-get update
+>http://www.catb.org/gpsd/
 
-sudo apt-get install gpsd gpsd-clients python-gps
+```sudo apt-get update```
 
+```sudo apt-get install gpsd gpsd-clients python-gps```
 
+Modifier le fichier gpsd.hotplug pour que ça hotplug 
 
-nano /lib/udev/gpsd.hotplug
+```nano /lib/udev/gpsd.hotplug```
 
-Scroll down the document and add
-chmod a+rw $DEVNAME
+Ajouter
+
+```chmod a+rw $DEVNAME```
+
 dessus de la ligne qui dit
-gpsdctl $ACTION $DEVNAME
+
+```gpsdctl $ACTION $DEVNAME```
 
 Presse CTRL and O together to save
 
 Presse CTRL and X together to exit the file
+
+Redémarrer les services et tester
 
 /etc/init.d/gpsd restart
 
 gpsd /dev/ttyUSB0 -F /var/run/gpsd.sock
 
 cgps -s
+
+**2. Installation GPSBABEL
+
+> GPSBabel est un logiciel permettant de:
+>Récupérer/envoyer les points de passages (waypoints), les traces (tracks) et routes vers un appareil GPS.
+>Les convertir entre les différents formats GPS et logiciels de cartographie.
+
 
 sudo apt-get install gpsbabel
 
