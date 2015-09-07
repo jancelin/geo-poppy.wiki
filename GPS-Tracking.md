@@ -64,7 +64,8 @@ créer un fichier de style pour la conversion vers csv
 ```nano /home/pi/style.style```
 
 Et Rajouter 
-``
+
+`#`
 #gpsbabel XCSV style file
 #Format: Tab delimited useful for OpenOffice, Ploticus etc.
 DESCRIPTION		Tab delimited fields useful for OpenOffice, Ploticus etc.
