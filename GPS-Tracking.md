@@ -89,7 +89,7 @@ Lance la conversion nmea vers csv personalisé
 
  ```gpsbabel -i nmea -f /home/pi/test3.nmea -x position,distance=5m -o xcsv,style="/home/pi/style.style"  -F /home/postgres/main/test3.csv```
 
-**3. Créer une table postgresql:
+**3. Créer une table postgresql**
 
 ```
 CREATE TABLE tracking
@@ -140,5 +140,16 @@ Et le rendre exécutable
 
 ```chmod +x /home/pi/cron_track.sh```
 
+Ajouter un  crontab 
+
+```sudo crontab -e```
+
+Et rajouter la ligne
+
+```*/1 * * * *  /home/pi/cron_track.sh```
+
+lister les crontab pour voir si la modif est ok
+
+```sudo crontab -l```
 
 
