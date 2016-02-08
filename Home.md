@@ -5,6 +5,10 @@ _________________________________________
 ![geo-poppy-wiki](https://cloud.githubusercontent.com/assets/6421175/12889497/6c3a926e-ce7f-11e5-8391-de6b205307e2.png)
 
 
+
+![geo-poppy-wiki](https://cloud.githubusercontent.com/assets/6421175/7859796/20f8ecec-0544-11e5-8b46-28125b8de72c.png)
+
+
 [1. Docker](https://github.com/jancelin/geo-poppy/wiki/1.-Docker)
 
 [2. Installation Hôte et paramétrage wifi direct](https://github.com/jancelin/geo-poppy/wiki/2.-Installation-H%C3%B4te-et-param%C3%A9trage-wifi-direct)
@@ -14,5 +18,3 @@ _________________________________________
 [4. Sauvegarde de la SD](https://github.com/jancelin/geo-poppy/wiki/4.-Sauvegarde-de-la-SD)
 
 ___________________________________________
-
-![geo-poppy-wiki](https://cloud.githubusercontent.com/assets/6421175/7859796/20f8ecec-0544-11e5-8b46-28125b8de72c.png)
