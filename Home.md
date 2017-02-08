@@ -13,7 +13,7 @@ _________________________________________
 
 [5. GPS tracking](https://github.com/jancelin/geo-poppy/wiki/5.-GPS-Tracking)
 
-[6. externaliser les données sur clef usb](https://github.com/jancelin/geo-poppy/wiki/6.-externaliser-les-donn%C3%A9es-sur-clef-usb)
+[6. Externaliser les données sur clef usb](https://github.com/jancelin/geo-poppy/wiki/6.-externaliser-les-donn%C3%A9es-sur-clef-usb)
 
 
 
