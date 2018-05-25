@@ -1,4 +1,4 @@
-geo-poppy wiki!
+geo-poppy wiki!  En cours de réécriture, utiliser ce lien pour l'installation: https://github.com/jancelin/geo-poppy/blob/master/install/README_install_geopoppy.md
 _________________________________________
 ![geo-poppy-wiki](https://cloud.githubusercontent.com/assets/6421175/12889497/6c3a926e-ce7f-11e5-8391-de6b205307e2.png)
 
