@@ -11,7 +11,8 @@
    * [3.5. Customiser Lizmap coté client (JavaScript)](https://github.com/jancelin/geo-poppy/wiki/3.5.-Customiser-Lizmap-cot%C3%A9-client-(JavaScript))
 * [4. Sauvegarde de la SD](https://github.com/jancelin/geo-poppy/wiki/4.-Sauvegarde-de-la-SD)
 * [5. GPS tracking](https://github.com/jancelin/geo-poppy/wiki/5.-GPS-Tracking)
-* [6. Externaliser les données sur clef usb](https://github.com/jancelin/geo-poppy/wiki/6.-externaliser-les-donn%C3%A9es-sur-clef-usb)
+* [6. Externaliser les données sur clef usb](https://github.com/jancelin/geo-poppy/wiki/6.-Sense-Hat)
+* [7. Externaliser les données sur clef usb](https://github.com/jancelin/geo-poppy/wiki/7.-externaliser-les-donn%C3%A9es-sur-clef-usb)
 
 
 
