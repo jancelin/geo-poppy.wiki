@@ -1,4 +1,4 @@
-![geo-poppy-wiki](https://raw.githubusercontent.com/jancelin/geo-poppy/master/docs/images/geopoppy_schema_2.png)
+![geo-poppy-wiki](https://raw.githubusercontent.com/jancelin/geo-poppy/master/docs/images/geopoppy_schema_1.png)
 
 
 * [1. Docker](https://github.com/jancelin/geo-poppy/wiki/1.-Docker)
