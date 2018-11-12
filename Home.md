@@ -1,7 +1,7 @@
 ![geo-poppy-wiki](https://raw.githubusercontent.com/jancelin/geo-poppy/master/docs/images/geopoppy_schema_1.png)
 
 
-* [1. Docker](https://github.com/jancelin/geo-poppy/wiki/1.-Docker)
+* [1. Matériel](https://github.com/jancelin/geo-poppy/wiki/1.-Materiel)
 * [2. Installation](https://github.com/jancelin/geo-poppy/wiki/2.-Installation)
 * 3 . Paramétrage
    * [3.1. Construction de la base de données](https://github.com/jancelin/geo-poppy/wiki/3.1.-Construction-de-la-base-de-donn%C3%A9es)
@@ -14,6 +14,8 @@
 * [6. GPS tracking](https://github.com/jancelin/geo-poppy/wiki/6.-GPS-Tracking)
 * [7 Sense hat](https://github.com/jancelin/geo-poppy/wiki/7.-Sense-Hat)
 * [8. Externaliser les données sur clef usb](https://github.com/jancelin/geo-poppy/wiki/8.-externaliser-les-donn%C3%A9es-sur-clef-usb)
+
+* [9. Docker](https://github.com/jancelin/geo-poppy/wiki/9.-Docker)
 
 
 
